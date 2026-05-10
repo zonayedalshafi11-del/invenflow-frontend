@@ -57,17 +57,19 @@ class AppSidebar extends StatelessWidget {
                 _navItem(0, Icons.dashboard_outlined, 'Dashboard'),
                 _navItem(1, Icons.inventory_2_outlined, 'Products'),
                 _navItem(2, Icons.warehouse_outlined, 'Inventory'),
-                _navItem(3, Icons.bar_chart_outlined, 'Stock'),       // NEW
+                _navItem(3, Icons.bar_chart_outlined, 'Stock'),
                 const _SectionLabel('Orders'),
                 _navItem(4, Icons.shopping_cart_outlined, 'Purchase Orders'),
                 _navItem(5, Icons.point_of_sale_outlined, 'Sales Orders'),
-                _navItem(6, Icons.payment_outlined, 'Payments'),      // NEW
+                const _SectionLabel('Finance'),
+                _navItem(6, Icons.payment_outlined, 'Payments'),
+                _navItem(7, Icons.assessment_outlined, 'Reports'),  // NEW
                 const _SectionLabel('People'),
-                _navItem(7, Icons.people_outline, 'Customers'),
-                _navItem(8, Icons.local_shipping_outlined, 'Suppliers'),
+                _navItem(8, Icons.people_outline, 'Customers'),
+                _navItem(9, Icons.local_shipping_outlined, 'Suppliers'),
                 const _SectionLabel('Settings'),
-                _navItem(9, Icons.store_outlined, 'Warehouses'),
-                _navItem(10, Icons.manage_accounts_outlined, 'Users'),
+                _navItem(10, Icons.store_outlined, 'Warehouses'),
+                _navItem(11, Icons.manage_accounts_outlined, 'Users'),
               ],
             ),
           ),
@@ -134,8 +136,7 @@ class AppSidebar extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           onTap: () => onItemSelected(index),
           child: Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: isSelected
                   ? Colors.white.withOpacity(0.12)

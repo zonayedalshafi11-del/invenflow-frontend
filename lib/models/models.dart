@@ -93,13 +93,16 @@ class User {
 }
 
 // ─── Product ──────────────────────────────────────────────────────────────────
+// ─── Replace only the Product class in your models.dart ──────────────────────
+// The rest of models.dart stays the same
 
 class Product {
   final int? id;
   final String name;
   final String sku;
   final String category;
-  final double price;
+  final double costPrice;   // was: price
+  final double sellPrice;   // NEW separate sell price
   final int stock;
   final int reorderLevel;
   final String status;
@@ -110,7 +113,8 @@ class Product {
     required this.name,
     required this.sku,
     required this.category,
-    required this.price,
+    required this.costPrice,
+    required this.sellPrice,
     required this.stock,
     required this.reorderLevel,
     required this.status,
@@ -122,7 +126,8 @@ class Product {
     name: json['name'] ?? '',
     sku: json['sku'] ?? '',
     category: json['category'] ?? '',
-    price: (json['price'] ?? 0).toDouble(),
+    costPrice: (json['costPrice'] ?? 0).toDouble(),
+    sellPrice: (json['sellPrice'] ?? 0).toDouble(),
     stock: json['stock'] ?? 0,
     reorderLevel: json['reorderLevel'] ?? 0,
     status: json['status'] ?? 'Active',
@@ -134,19 +139,24 @@ class Product {
     'name': name,
     'sku': sku,
     'category': category,
-    'price': price,
+    'costPrice': costPrice,
+    'sellPrice': sellPrice,
     'stock': stock,
     'reorderLevel': reorderLevel,
     'status': status,
     'supplier': supplier,
   };
 
+  // Keep a price getter for backward compatibility with dashboard/inventory screens
+  double get price => sellPrice;
+
   Product copyWith({
     int? id,
     String? name,
     String? sku,
     String? category,
-    double? price,
+    double? costPrice,
+    double? sellPrice,
     int? stock,
     int? reorderLevel,
     String? status,
@@ -157,7 +167,8 @@ class Product {
         name: name ?? this.name,
         sku: sku ?? this.sku,
         category: category ?? this.category,
-        price: price ?? this.price,
+        costPrice: costPrice ?? this.costPrice,
+        sellPrice: sellPrice ?? this.sellPrice,
         stock: stock ?? this.stock,
         reorderLevel: reorderLevel ?? this.reorderLevel,
         status: status ?? this.status,

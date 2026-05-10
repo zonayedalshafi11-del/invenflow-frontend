@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String baseUrl = 'http://localhost:8081/api';
+  static const String baseUrl = 'https://invenflow-backend.onrender.com/api';
 
   // Auth
   static const String login = '$baseUrl/auth/login';

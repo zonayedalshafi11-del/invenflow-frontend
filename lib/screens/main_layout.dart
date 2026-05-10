@@ -5,6 +5,7 @@ import 'products/products_screen.dart';
 import 'inventory/inventory_screen.dart';
 import 'stock/stock_screen.dart';
 import 'payment/payments_screen.dart';
+import 'reports/reports_screen.dart';
 import 'orders/purchase_orders_screen.dart';
 import 'orders/sales_orders_screen.dart';
 import 'customers/customers_screen.dart';
@@ -26,20 +27,20 @@ class _MainLayoutState extends State<MainLayout> {
     const DashboardScreen(),       // 0
     const ProductsScreen(),        // 1
     const InventoryScreen(),       // 2
-    const StockScreen(),           // 3 — NEW
+    const StockScreen(),           // 3
     const PurchaseOrdersScreen(),  // 4
     const SalesOrdersScreen(),     // 5
-    const PaymentsScreen(),        // 6 — NEW
-    const CustomersScreen(),       // 7
-    const SuppliersScreen(),       // 8
-    const WarehousesScreen(),      // 9
-    const UsersScreen(),           // 10
+    const PaymentsScreen(),        // 6
+    const ReportsScreen(),         // 7 — NEW
+    const CustomersScreen(),       // 8
+    const SuppliersScreen(),       // 9
+    const WarehousesScreen(),      // 10
+    const UsersScreen(),           // 11
   ];
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final isMobile = size.width < 1100;
+    final isMobile = MediaQuery.of(context).size.width < 1100;
 
     return Scaffold(
       appBar: isMobile
@@ -65,9 +66,8 @@ class _MainLayoutState extends State<MainLayout> {
           if (!isMobile)
             AppSidebar(
               selectedIndex: _selectedIndex,
-              onItemSelected: (index) {
-                setState(() => _selectedIndex = index);
-              },
+              onItemSelected: (index) =>
+                  setState(() => _selectedIndex = index),
             ),
           Expanded(
             child: Container(
